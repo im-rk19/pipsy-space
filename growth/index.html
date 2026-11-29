@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth Hacking Field Guide · Pipsy</title>
+<meta name="description" content="Interactive companion to the Growth Hacking Field Guide: AARRR funnel, experiment loop, Bullseye, retention curves, funnel vs loop, formula sheet and calculators.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav class="top" aria-label="Pages"><div class="wrap">
+<a href="../#/series/growth-hacking-field-guide"><span class="dot" style="background:var(--muted)"></span>← Pipsy series</a>
+<a href="index.html" aria-current="page"><span class="dot"></span>Overview &amp; diagrams</a>
+<a class="c3" href="tools.html"><span class="dot"></span>Calculators</a>
+<a class="c6" href="../pdfs/growth-hacking-10-of-10-complete-series.pdf"><span class="dot"></span>Full PDF (90 pp)</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Pipsy · 8-week course · 9 chapters · 32 sources</div>
+<h1>Growth Hacking Field Guide</h1>
+<p class="lede">The interactive companion to the series. Click through the booklet's core diagrams, use the calculators for every formula, and jump to any chapter's notes or PDF.</p>
+<div class="meta"><span>By Isagi</span><span>30 Nov 2026</span><span>Fact-checked; unverified claims flagged</span></div>
+</div></header>
+
+<main class="wrap">
+
+<section><h2>The one idea</h2>
+<div class="big"><b>Growth is a habit, not a trick.</b> Form a hypothesis, test it cheaply, read the result honestly, and repeat every week. Growth hacking is a <b>goal</b> (one core metric) + a <b>method</b> (fast, data-driven experiments) + a <b>scope</b> (the whole funnel, product included). Remove any one and it becomes something else.</div>
+<div class="flow" style="margin-top:14px">
+<span class="s c1">1 Foundations</span><span aria-hidden="true">→</span><span class="s c2">2 Analytics</span><span aria-hidden="true">→</span><span class="s c3">3 Experimentation</span><span aria-hidden="true">→</span><span class="s c4">4 Acquisition</span><span aria-hidden="true">→</span><span class="s c5">5 Activation</span><span aria-hidden="true">→</span><span class="s c6">6 Retention</span><span aria-hidden="true">→</span><span class="s c7">7 Referral</span><span aria-hidden="true">→</span><span class="s c8">8 Monetization</span><span aria-hidden="true">→</span><span class="s c9">9 Capstone</span>
+</div></section>
+
+<section id="aarrr"><h2>The AARRR funnel</h2>
+<p class="hint">Dave McClure, 2007. Click a stage. Find the biggest leak, then change one stage at a time.</p>
+<div class="panel dia"><svg id="funnel" viewBox="0 0 520 360" role="group" aria-label="AARRR funnel, five clickable stages"></svg>
+<div class="detail" id="funnel-d" aria-live="polite"></div></div></section>
+
+<section id="loop"><h2>The experiment loop</h2>
+<p class="hint">Five steps, repeated every week. Tempo (experiments per week) is itself a performance metric.</p>
+<div class="panel dia"><svg id="loopsvg" viewBox="0 0 440 400" role="group" aria-label="Experiment loop, five clickable steps"></svg>
+<div class="detail c3" id="loop-d" aria-live="polite"></div></div></section>
+
+<section id="northstar"><h2>North Star, decomposed</h2>
+<p class="hint">A North Star reflects value delivered to customers and leads revenue. Split it into inputs a team can move: breadth × efficiency × depth. Click an input.</p>
+<div class="panel dia"><svg id="nssvg" viewBox="0 0 520 300" role="group" aria-label="North Star tree"></svg>
+<div class="detail c2" id="ns-d" aria-live="polite"></div></div></section>
+
+<section id="bullseye"><h2>The Bullseye framework</h2>
+<p class="hint">Weinberg and Mares, <i>Traction</i>. 19 channels → about 3 tests → 1 channel. Click a ring.</p>
+<div class="panel dia"><svg id="bull" viewBox="0 0 400 400" role="group" aria-label="Bullseye, three clickable rings"></svg>
+<div class="detail c4" id="bull-d" aria-live="polite"></div></div></section>
+
+<section id="retention"><h2>Reading retention curves</h2>
+<p class="hint">The shape matters more than any single number. A curve that flattens is what product-market fit looks like. Toggle curves to compare.</p>
+<div class="panel dia c6"><svg id="ret" viewBox="0 0 520 320" role="img" aria-label="Three illustrative retention curves: decaying to zero, flattening, and smile"></svg>
+<div class="detail" id="ret-d"><h3>Three shapes</h3><ul><li><b>Decays to zero:</b> every cohort eventually leaves. No acquisition budget fixes this.</li><li><b>Flattens:</b> a stable core remains, the visual signature of fit.</li><li><b>Smile:</b> usage dips, then rises as users return (seasonal or reactivated use).</li></ul><p style="margin-top:10px">Churn maths: 5% monthly churn means a 20-month average life; 3% means about 33 months, a 67% jump in lifetime value from two points.</p><div class="chips" id="ret-chips"></div></div></div></section>
+
+<section id="loops"><h2>Funnels leak, loops compound</h2>
+<p class="hint">A funnel needs constant new input. A loop reinvests its output. Press play to watch both run for six turns on the same starting input.</p>
+<div class="panel dia c7"><svg id="fvl" viewBox="0 0 520 300" role="img" aria-label="Funnel versus loop simulation"></svg>
+<div class="detail" id="fvl-d"><h3>Same start, different engines</h3><p>Funnel: 1,000 visitors in every turn, 5% become active users, nothing feeds back. Loop: the same first 1,000 visitors, but every active user creates content that brings in 25 new visitors next turn.</p><p id="fvl-out" class="mono"></p><button class="btn" id="fvl-play" type="button">▶ Run six turns</button><p style="margin-top:10px;font-size:13px">Loop types: viral, content/UGC, paid, sales, marketplace, data. A loop only spins if the core product is strong.</p></div></div></section>
+
+<section id="chapters"><h2>The nine chapters</h2>
+<div class="grid g3" id="chapter-grid"></div></section>
+
+<section id="formulas"><h2>Formula cheat sheet</h2>
+<div class="tablewrap"><table class="t"><thead><tr><th>Concept</th><th>Formula</th><th>Rule of thumb</th><th>Try it</th></tr></thead><tbody>
+<tr><td>CAC</td><td><code>acquisition spend / new customers</code></td><td>Track blended and per-channel</td><td><a href="tools.html#unit">Unit economics</a></td></tr>
+<tr><td>LTV</td><td><code>ARPA × gross margin / monthly churn</code></td><td>Use gross profit, not revenue</td><td><a href="tools.html#unit">Unit economics</a></td></tr>
+<tr><td>CAC payback</td><td><code>CAC / (ARPA × gross margin)</code></td><td>Stage-dependent; Skok now calls &lt;12 months outdated</td><td><a href="tools.html#unit">Unit economics</a></td></tr>
+<tr><td>LTV : CAC</td><td><code>LTV / CAC</code></td><td>Above 3 (assuming 80%+ margin)</td><td><a href="tools.html#unit">Unit economics</a></td></tr>
+<tr><td>Average lifetime</td><td><code>1 / churn</code></td><td>5% → 20 months</td><td><a href="tools.html#unit">Unit economics</a></td></tr>
+<tr><td>CPA</td><td><code>CPC / CVR</code></td><td>Must sit below lifetime gross profit</td><td><a href="tools.html#paid">Paid ladder</a></td></tr>
+<tr><td>ROAS</td><td><code>revenue / ad spend</code></td><td>Validate with holdouts</td><td><a href="tools.html#paid">Paid ladder</a></td></tr>
+<tr><td>Sample size / variant</td><td><code>≈ 16 × p × (1 − p) / δ²</code></td><td>~80% power, 5% significance</td><td><a href="tools.html#sample">Sample size</a></td></tr>
+<tr><td>ICE</td><td><code>(Impact + Confidence + Ease) / 3</code></td><td>Score as a group</td><td><a href="tools.html#ice">Backlog scorer</a></td></tr>
+<tr><td>RICE</td><td><code>Reach × Impact × Confidence / Effort</code></td><td>Better when reach varies</td><td><a href="tools.html#ice">Backlog scorer</a></td></tr>
+<tr><td>K-factor</td><td><code>invites per user × invite conversion</code></td><td>K &gt; 1 is rare and temporary</td><td><a href="tools.html#viral">Virality</a></td></tr>
+<tr><td>Viral multiplier</td><td><code>1 / (1 − K)</code>, K &lt; 1</td><td>K = 0.4 → 1.67×</td><td><a href="tools.html#viral">Virality</a></td></tr>
+<tr><td>NPS</td><td><code>% promoters − % detractors</code></td><td>Use as a trend</td><td>—</td></tr>
+<tr><td>NRR</td><td><code>(start − churn − contraction + expansion) / start MRR</code></td><td>&gt;100% grows with zero new customers</td><td><a href="tools.html#quick">Quick ratio</a></td></tr>
+<tr><td>Quick ratio</td><td><code>(new + expansion + resurrected) / (churn + contraction)</code></td><td>~4 strong, &lt;1 shrinking</td><td><a href="tools.html#quick">Quick ratio</a></td></tr>
+<tr><td>Growth model</td><td><code>Active(t) = Active(t−1) × retention + New(t)</code></td><td>Run a 10% sensitivity on each input</td><td><a href="tools.html#model">Growth model</a></td></tr>
+</tbody></table></div></section>
+
+<section><div class="warn"><b>Still not independently verified (labelled as such in the booklet)</b>Pinterest and Notion as growth-loop examples; the Dropbox "file in a synced folder" and Facebook "seven friends in ten days" activation figures; HubSpot Website Grader details; and the NRR/GRR formulas (standard definitions, but no source retrieved). The full 32-source bibliography is in Appendix A.6 of the <a href="../pdfs/growth-hacking-10-of-10-complete-series.pdf">complete PDF</a>.</div></section>
+
+</main>
+<footer><div class="wrap">Companion to Isagi's Growth Hacking Field Guide on Pipsy. Numbers in the diagrams are illustrative unless stated otherwise.</div></footer>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth calculators · Growth Hacking Field Guide · Pipsy</title>
+<meta name="description" content="Calculators for the Growth Hacking Field Guide: ICE/RICE backlog scorer, A/B sample size, unit economics, paid ladder, virality, quick ratio and a growth model with sensitivity analysis.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav class="top" aria-label="Pages"><div class="wrap">
+<a href="../#/series/growth-hacking-field-guide"><span class="dot" style="background:var(--muted)"></span>← Pipsy series</a>
+<a href="index.html"><span class="dot"></span>Overview &amp; diagrams</a>
+<a class="c3" href="tools.html" aria-current="page"><span class="dot"></span>Calculators</a>
+<a class="c3" href="#ice">ICE/RICE</a><a class="c3" href="#sample">Sample size</a><a class="c2" href="#unit">Unit economics</a><a class="c4" href="#paid">Paid ladder</a><a class="c7" href="#viral">Virality</a><a class="c8" href="#quick">Quick ratio</a><a class="c8" href="#model">Growth model</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Growth Hacking Field Guide · toolkit</div>
+<h1>Calculators</h1>
+<p class="lede">Every formula from the booklet, live. Defaults are the booklet's worked examples, so you can check the arithmetic and then plug in your own numbers. Everything runs in your browser; nothing is saved or sent anywhere.</p>
+</div></header>
+<main class="wrap" style="display:grid;gap:26px;padding-bottom:50px">
+
+<section id="ice" class="tool c3"><h2>Backlog scorer: ICE and RICE</h2>
+<p class="sub">ICE = (Impact + Confidence + Ease) / 3, each scored 1–10. RICE = Reach × Impact × Confidence ÷ Effort (here Confidence is entered 1–10 and treated as a fraction). Rows re-rank as you type. Score as a group: owners inflate their own ideas. <a href="../#/note/growth-hacking-3-experimentation">Chapter 3 →</a></p>
+<div class="tablewrap"><table class="t edit"><thead><tr><th>#</th><th>Idea</th><th>Impact</th><th>Confidence</th><th>Ease</th><th>Reach / mo</th><th>Effort (wks)</th><th>ICE</th><th>RICE</th><th></th></tr></thead><tbody id="ice-body"></tbody></table></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="ice-add" type="button">+ Add idea</button><button class="btn" id="ice-sort" type="button">Sort by ICE</button><button class="btn" id="ice-sort-r" type="button">Sort by RICE</button></div>
+</section>
+
+<section id="sample" class="tool c3"><h2>A/B test sample size</h2>
+<p class="sub">Rule of thumb for a binary metric at about 80% power and 5% significance: n per variant ≈ 16 × p × (1 − p) / δ². Use a proper calculator before running a real test. <a href="../#/note/growth-hacking-3-experimentation">Chapter 3 →</a></p>
+<div class="form"><label>Baseline conversion (%)<input id="ss-p" type="number" step="0.1" value="10"></label><label>Lift to detect (percentage points)<input id="ss-d" type="number" step="0.1" value="1"></label><label>Daily visitors into the test<input id="ss-v" type="number" step="50" value="2000"></label><label>Variants (incl. control)<input id="ss-k" type="number" step="1" min="2" value="2"></label></div>
+<div class="out" id="ss-out"></div><div class="verdict" id="ss-v-out"></div>
+<div class="formula">Remember: run in whole weeks, check for sample-ratio mismatch, and don't peek.</div>
+</section>
+
+<section id="unit" class="tool c2"><h2>Unit economics: LTV, CAC, payback</h2>
+<p class="sub">LTV = ARPA × gross margin / monthly churn. Payback = CAC / (ARPA × gross margin). David Skok's guideline: LTV:CAC above 3 at 80%+ margin. He now calls his old "payback under 12 months" guideline outdated; enterprise land-and-expand can reasonably reach about 20 months. <a href="../#/note/growth-hacking-2-analytics-and-metrics">Chapter 2 →</a></p>
+<div class="form"><label>ARPA per month ($ or ₹)<input id="u-arpa" type="number" step="1" value="20"></label><label>Gross margin (%)<input id="u-gm" type="number" step="1" value="80"></label><label>Monthly churn (%)<input id="u-ch" type="number" step="0.1" value="5"></label><label>CAC<input id="u-cac" type="number" step="1" value="100"></label></div>
+<div class="out" id="u-out"></div><div class="verdict" id="u-v"></div>
+</section>
+
+<section id="paid" class="tool c4"><h2>Paid ladder: does this channel pay back?</h2>
+<p class="sub">CPA = CPC / CVR. Compare CPA with what a customer is worth in lifetime gross profit. If CPA is higher, no amount of optimising fixes it. <a href="../#/note/growth-hacking-4-acquisition">Chapter 4 →</a></p>
+<div class="form"><label>Spend<input id="p-spend" type="number" step="100" value="3000"></label><label>Impressions<input id="p-imp" type="number" step="1000" value="200000"></label><label>Clicks<input id="p-clk" type="number" step="10" value="2000"></label><label>Conversions (signups)<input id="p-cv" type="number" step="1" value="60"></label><label>Lifetime gross profit per signup<input id="p-ltv" type="number" step="1" value="120"></label><label>Revenue attributed<input id="p-rev" type="number" step="100" value="4500"></label></div>
+<div class="out" id="p-out"></div><div class="verdict" id="p-v"></div>
+<div class="formula">Last-click attribution over-credits search. Validate with a holdout or a geo test.</div>
+</section>
+
+<section id="viral" class="tool c7"><h2>Virality: K-factor, multiplier and cycle time</h2>
+<p class="sub">K = invites per user × invite conversion. Below 1, total users ≈ N / (1 − K). Cycle time is how long an invited user takes to become an inviter. The chart shows cumulative users after each day, starting from a seed cohort and assuming one invite wave per cycle per new cohort. <a href="../#/note/growth-hacking-7-referral-and-virality">Chapter 7 →</a></p>
+<div class="form"><label>Invites per user (i)<input id="v-i" type="number" step="0.1" value="2"></label><label>Invite conversion (%) (c)<input id="v-c" type="number" step="1" value="20"></label><label>Seed users (N)<input id="v-n" type="number" step="100" value="1000"></label><label>Cycle time (days)<input id="v-t" type="number" step="1" min="1" value="7"></label><label>Horizon (days)<input id="v-h" type="number" step="10" value="90"></label></div>
+<div class="out" id="v-out"></div><div class="chart" id="v-chart"></div><div class="verdict" id="v-v"></div>
+</section>
+
+<section id="quick" class="tool c8"><h2>Quick ratio and revenue retention</h2>
+<p class="sub">Quick ratio = (new + expansion + resurrected MRR) / (churned + contraction MRR), created by Mamoon Hamid. About 4 is a venture rule of thumb for strong growth; below 1 means shrinking. Add starting MRR to get GRR and NRR. <a href="../#/note/growth-hacking-8-monetization">Chapter 8 →</a></p>
+<div class="form"><label>Starting MRR<input id="q-start" type="number" step="1000" value="200000"></label><label>New MRR<input id="q-new" type="number" step="1000" value="40000"></label><label>Expansion MRR<input id="q-exp" type="number" step="1000" value="10000"></label><label>Resurrected MRR<input id="q-res" type="number" step="1000" value="5000"></label><label>Churned MRR<input id="q-ch" type="number" step="1000" value="12000"></label><label>Contraction MRR<input id="q-con" type="number" step="1000" value="3000"></label></div>
+<div class="out" id="q-out"></div><div class="verdict" id="q-v"></div>
+</section>
+
+<section id="model" class="tool c8"><h2>Spreadsheet growth model with sensitivity</h2>
+<p class="sub">Active(t) = Active(t−1) × retention + New(t), where New(t) = traffic × signup rate × activation rate. Revenue(t) = Active(t) × ARPU. The bars show how much month-12 revenue moves when each input improves by 10%. Aim your next experiment at the biggest bar. <a href="../#/note/growth-hacking-8-monetization">Chapter 8 →</a></p>
+<div class="form"><label>Monthly traffic<input id="m-traffic" type="number" step="1000" value="50000"></label><label>Visit → signup (%)<input id="m-sign" type="number" step="0.1" value="4"></label><label>Signup → active (%)<input id="m-act" type="number" step="1" value="40"></label><label>Monthly retention of actives (%)<input id="m-ret" type="number" step="1" value="85"></label><label>ARPU per month<input id="m-arpu" type="number" step="1" value="8"></label><label>Months<input id="m-mo" type="number" step="1" min="3" max="60" value="12"></label></div>
+<div class="out" id="m-out"></div><div class="chart" id="m-chart"></div>
+<h3 style="font-size:17px">+10% sensitivity on final-month revenue</h3><div class="bars" id="m-bars"></div>
+</section>
+
+</main>
+<footer><div class="wrap">Calculators for Isagi's Growth Hacking Field Guide. Rules of thumb are starting points that depend on your business, capital and stage, not targets.</div></footer>
+<script src="app.js"></script>
+</body></html>
