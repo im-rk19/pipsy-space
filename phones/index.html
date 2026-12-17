@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pocket Machine · Pipsy</title>
+<meta name="description" content="Interactive companion to The Pocket Machine: a phone picker for India (December 2026), spec calculators, sales-manager channel calculators and printable buying checklists.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap">
+<a href="../#/series/the-pocket-machine"><span class="dot" style="background:var(--muted)"></span>← Pipsy series</a>
+<a class="c2" href="#picker"><span class="dot"></span>Phone picker</a>
+<a class="c3" href="#calculators"><span class="dot"></span>Spec calculators</a>
+<a class="c4" href="#sales"><span class="dot"></span>Sales calculators</a>
+<a class="c1" href="#checklists"><span class="dot"></span>Checklists</a>
+<a class="c1" href="#parts"><span class="dot"></span>All 12 parts</a>
+<a class="c5" href="../pdfs/pocket-machine-12-of-12-the-complete-series.pdf"><span class="dot"></span>Full PDF</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Pipsy · 12-part series · Engineering, the 4Ps, buying and selling</div>
+<h1>The Pocket Machine</h1>
+<p class="lede">The interactive companion to the series on how smartphones are built, sold and bought. Pick a phone for India's December 2026 market, decode spec sheets, run a sales manager's channel numbers and tick through the checklists at the counter.</p>
+<div class="meta"><span>By Isagi</span><span>17 Dec 2026</span><span>Prices and picks dated; re-check before buying</span></div>
+</div></header>
+
+<main class="wrap">
+
+<section id="picker" class="c2"><h2>Phone picker</h2>
+<p class="hint">Five questions and a shortlist of up to three from the December 2026 snapshot in Part 10. Prices come from 91mobiles' tested lists (8–10 Dec 2026 unless marked) and move weekly in this market. Treat this as a starting shortlist, not a verdict.</p>
+<div class="panel">
+<div id="quiz"></div>
+<div id="picks" class="results" aria-live="polite"></div>
+<p class="note">How it works: it filters by budget and platform, then scores each phone on your priority and on whether its security-update promise covers how long you'll keep it. Rules of thumb from the series: 8 GB RAM for 3+ years of use, at least 4 years of security updates, n78 + n28 5G bands.</p>
+</div></section>
+
+<section id="calculators" class="c3"><h2>Spec calculators</h2>
+<p class="hint">The four numbers spec sheets make hardest to compare.</p>
+<div class="grid g2">
+<div class="panel calc"><h3>Cost per supported year</h3><p class="note" style="margin-top:4px">Price ÷ years of security updates (Part 10).</p>
+<div class="row"><div><label for="cy-p1">Phone A price (₹)</label><input id="cy-p1" type="number" inputmode="numeric" value="14999"></div><div><label for="cy-y1">Years of updates</label><input id="cy-y1" type="number" inputmode="numeric" value="2"></div></div>
+<div class="row"><div><label for="cy-p2">Phone B price (₹)</label><input id="cy-p2" type="number" inputmode="numeric" value="17999"></div><div><label for="cy-y2">Years of updates</label><input id="cy-y2" type="number" inputmode="numeric" value="6"></div></div>
+<div class="out" id="cy-out"></div></div>
+
+<div class="panel calc"><h3>Battery: mAh to Wh</h3><p class="note" style="margin-top:4px">Energy = charge × voltage. Compare phones in Wh (Part 2).</p>
+<div class="row"><div><label for="bt-mah">Capacity (mAh)</label><input id="bt-mah" type="number" inputmode="numeric" value="7300"></div><div><label for="bt-v">Nominal voltage (V)</label><input id="bt-v" type="number" step="0.01" inputmode="decimal" value="3.87"></div></div>
+<label for="bt-w">Charging power (W)</label><input id="bt-w" type="number" inputmode="numeric" value="100">
+<div class="out" id="bt-out"></div></div>
+
+<div class="panel calc"><h3>Camera sensor size</h3><p class="note" style="margin-top:4px">Turn "1/x-inch type" into millimetres and light-gathering area (Part 4).</p>
+<div class="row"><div><label for="ss-a">Sensor A: 1 / </label><input id="ss-a" type="number" step="0.01" inputmode="decimal" value="1.3"></div><div><label for="ss-b">Sensor B: 1 / </label><input id="ss-b" type="number" step="0.01" inputmode="decimal" value="2.76"></div></div>
+<div class="out" id="ss-out"></div></div>
+
+<div class="panel calc"><h3>IP rating decoder</h3><p class="note" style="margin-top:4px">Read the code literally (Part 3). Warranties usually exclude liquid damage.</p>
+<label for="ip">Rating</label><select id="ip"><option>IP54</option><option>IP64</option><option>IP65</option><option>IP67</option><option selected>IP68</option><option>IP69</option></select>
+<div class="out" id="ip-out"></div></div>
+</div></section>
+
+<section id="sales" class="c4"><h2>Sales manager calculators</h2>
+<p class="hint">From Part 11. Weeks of inventory tells you if the channel is choking; GMROI tells you which brand a retailer would rather stock.</p>
+<div class="grid g2">
+<div class="panel calc"><h3>Channel inventory and weeks of inventory</h3>
+<div class="row"><div><label for="wi-open">Opening channel stock (units)</label><input id="wi-open" type="number" value="6000"></div><div><label for="wi-in">Sell-in this period (units)</label><input id="wi-in" type="number" value="6000"></div></div>
+<div class="row"><div><label for="wi-out">Sell-out this period (units)</label><input id="wi-out" type="number" value="6000"></div><div><label for="wi-wk">Weeks in period</label><input id="wi-wk" type="number" value="4"></div></div>
+<div class="out" id="wi-res"></div></div>
+
+<div class="panel calc"><h3>Retailer GMROI: margin vs speed</h3>
+<div class="row"><div><label for="gm-inv">Average stock at cost (₹)</label><input id="gm-inv" type="number" value="500000"></div><div><label for="gm-m">Margin on selling price (%)</label><input id="gm-m" type="number" step="0.5" value="7"></div></div>
+<label for="gm-t">Stock turns per month</label><input id="gm-t" type="number" step="0.1" value="2">
+<div class="out" id="gm-res"></div></div>
+</div></section>
+
+<section id="market" class="c1"><h2>India's market, Q3 2026</h2>
+<p class="hint">IDC unit shares, July–September 2026: 36.8 million phones, down 23.3% year-on-year. ASP a record US$371. Online 46.1%, offline 53.9% (Part 8).</p>
+<div class="panel"><div class="bars" id="bars"></div><p class="note">Source: IDC Worldwide Quarterly Mobile Phone Tracker, 17 Nov 2026. In brackets: change in units vs Q3 2025.</p></div>
+</section>
+
+<section id="checklists" class="c1"><h2>Checklists</h2>
+<p class="hint">Tick as you go. Ticks are saved only in this browser.</p>
+<div class="grid g2">
+<div class="panel"><h3>At delivery or at the counter</h3><div class="progress" id="p-del"></div><ul class="check" id="cl-del"></ul></div>
+<div class="panel"><h3>Buying refurbished or used</h3><div class="progress" id="p-ref"></div><ul class="check" id="cl-ref"></ul></div>
+<div class="panel"><h3>Before you sell or exchange your old phone</h3><div class="progress" id="p-old"></div><ul class="check" id="cl-old"></ul></div>
+<div class="panel"><h3>The non-negotiables (Dec 2026)</h3><div class="progress" id="p-must"></div><ul class="check" id="cl-must"></ul></div>
+</div>
+<p style="margin-top:12px"><button class="btn" id="cl-reset" type="button">Clear all ticks</button></p>
+</section>
+
+<section id="parts"><h2>All 12 parts</h2>
+<p class="hint">Each part is a note on Pipsy with a PDF. Part 12 is the whole series in one file, with a glossary and a verification log.</p>
+<div id="partlist"></div></section>
+
+</main>
+<footer><div class="wrap">The Pocket Machine · Pipsy · By Isagi · December 2026. Market figures from IDC, Counterpoint and Omdia; phone prices from 91mobiles; see each part's sources and the verification log in Part 12.</div></footer>
+<script src="app.js"></script>
+</body></html>
