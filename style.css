@@ -196,7 +196,7 @@ a:hover { color: var(--stamp); }
   line-height: 1.5; letter-spacing: 0.01em;
 }
 .mark-series { color: var(--stamp); transform: rotate(-1.5deg); }
-.mark-pdf { color: var(--green); }
+.mark-pdf, .mark-video { color: var(--green); }
 
 .empty-state { padding: 40px 0; color: var(--muted); }
 
@@ -249,6 +249,12 @@ a:hover { color: var(--stamp); }
 
 .pdf-frame {
   display: block; width: 100%; height: 78vh; min-height: 480px; border: 1px solid var(--rule);
+  background: var(--card); border-radius: 4px;
+}
+
+.video-block { margin: 0 0 40px; }
+.video-frame {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule);
   background: var(--card); border-radius: 4px;
 }
 

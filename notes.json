@@ -1900,6 +1900,21 @@
       "pdf": "pdfs/why-it-works-complete-series.pdf",
       "pages": "40",
       "part": "9"
+    },
+    {
+      "title": "Gen AI and Business Value Creation: Sessions 1 to 8",
+      "year": "2026",
+      "industry": "gen ai",
+      "geography": "global",
+      "author": "Isagi",
+      "date": "28 Dec 2026",
+      "slug": "gen-ai-sessions-1-to-8",
+      "search": "generative ai machine learning knn k-means precision recall threshold neural network backpropagation mlp cnn rnn gan conditional gan diffusion autoencoder vae bag of words tf-idf cosine word2vec embeddings transformer attention gpt bert rag bharatcart video explainer",
+      "summary": "From how a machine learns a pattern to neural networks, image generation, transformers and RAG, as one connected story.",
+      "body": "",
+      "video": "videos/gen-ai-sessions-1-to-8.mp4",
+      "poster": "videos/gen-ai-sessions-1-to-8.jpg",
+      "length": "12 min"
     }
   ]
 }

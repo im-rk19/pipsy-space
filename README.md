@@ -53,6 +53,10 @@ On desktop the PDF is shown on the note page with a Download button. On phones o
 
 Limits: GitHub rejects files over 100 MB, and the whole site should stay under about 1 GB. Aim for PDFs under 25 MB so pages stay quick.
 
+## Adding a video
+
+Save an `.mp4` in `videos/` and add a note with the usual fields plus `video` (for example `"videos/gen-ai.mp4"`). Optional: `poster` (a still image) and `length` (for example `"12 min"`). Keep each file under 100 MB, which is GitHub's limit.
+
 ## Series
 
 Notes whose title looks like `Name 2/4 — Title` are grouped into one series automatically. To group notes with other titles, give them the same `series` value and a `part` number.

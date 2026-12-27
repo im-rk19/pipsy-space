@@ -6,6 +6,9 @@
      slug    URL-safe id. Generated from the title when absent.
      pdf     Path to a PDF inside the repo, e.g. "pdfs/royal-enfield.pdf".
      pages   Page count of the PDF, shown on the page.
+     video   Path to an .mp4 inside the repo, e.g. "videos/gen-ai.mp4".
+     poster  Path to a .jpg or .png shown before the video plays.
+     length  Running time of the video, e.g. "12 min".
      series  Series name. When absent, titles like "Name 2/4 — Title" are
              grouped automatically.
      site    Path or URL of a companion web page (e.g. "dm/"). Shown as a
@@ -18,7 +21,7 @@
 
   // ---------- helpers ----------
 
-  var LABEL_OVERRIDES = { fmcg: "FMCG", usa: "USA", uk: "UK", b2b: "B2B", b2c: "B2C" };
+  var LABEL_OVERRIDES = { fmcg: "FMCG", usa: "USA", uk: "UK", b2b: "B2B", b2c: "B2C", "gen ai": "Gen AI" };
 
   function formatLabel(value) {
     if (Object.prototype.hasOwnProperty.call(LABEL_OVERRIDES, value)) return LABEL_OVERRIDES[value];
@@ -61,6 +64,14 @@
   function safePdfPath(path) {
     if (typeof path !== "string") return null;
     if (!/^[A-Za-z0-9_\-./ %]+\.pdf$/i.test(path)) return null;
+    if (path.charAt(0) === "/" || path.indexOf("..") !== -1) return null;
+    return path;
+  }
+
+  // Same rule for videos and their poster images.
+  function safeMediaPath(path, ext) {
+    if (typeof path !== "string") return null;
+    if (!/^[A-Za-z0-9_\-./]+$/.test(path) || !ext.test(path)) return null;
     if (path.charAt(0) === "/" || path.indexOf("..") !== -1) return null;
     return path;
   }
@@ -167,6 +178,9 @@
       searchExtra: raw.search || "",
       pdf: safePdfPath(raw.pdf),
       pages: raw.pages ? parseInt(raw.pages, 10) || null : null,
+      video: safeMediaPath(raw.video, /\.mp4$/i),
+      poster: safeMediaPath(raw.poster, /\.(jpe?g|png)$/i),
+      length: raw.length ? String(raw.length) : "",
       site: (typeof raw.site === "string" && /^(https:\/\/|[a-z0-9][a-z0-9\-\/]*\/?(\.html)?$)/i.test(raw.site)) ? raw.site : null,
       slug: raw.slug ? slugify(raw.slug) : slugify(raw.title || "note-" + index),
       seriesName: raw.series || null,
@@ -174,7 +188,7 @@
       partTotal: null,
       shortTitle: null
     };
-    note.type = note.pdf ? "pdf" : "note";
+    note.type = note.video ? "video" : note.pdf ? "pdf" : "note";
 
     var m = note.title.match(SERIES_TITLE);
     if (m) {
@@ -276,6 +290,10 @@
     return n.pages ? "PDF, " + n.pages + (n.pages === 1 ? " page" : " pages") : "PDF";
   }
 
+  function videoLabel(n) {
+    return n.length ? "Video, " + n.length : "Video";
+  }
+
   function marker(kind, text) {
     return el("span", { class: "mark mark-" + kind, text: text });
   }
@@ -302,7 +320,8 @@
     }
     var n = item.note;
     href = "#/note/" + n.slug;
-    if (n.pdf) marks.push(marker("pdf", pdfLabel(n)));
+    if (n.video) marks.push(marker("video", videoLabel(n)));
+    else if (n.pdf) marks.push(marker("pdf", pdfLabel(n)));
     return el("li", { class: "row" }, [
       el("a", { class: "row-link", href: href }, [
         el("h3", { class: "row-title" }, [n.title].concat(marks.length ? [" ", marks[0]] : [])),
@@ -355,7 +374,7 @@
     return vals.sort(function (a, b) { return formatLabel(a).localeCompare(formatLabel(b)); });
   }
 
-  function typeLabel(v) { return v === "pdf" ? "PDFs" : "Written notes"; }
+  function typeLabel(v) { return v === "pdf" ? "PDFs" : v === "video" ? "Videos" : "Written notes"; }
 
   function renderFilters() {
     FILTER_KEYS.forEach(function (key) {
@@ -447,6 +466,12 @@
     ]);
   }
 
+  function videoBlock(n) {
+    return el("section", { class: "video-block", "aria-label": "Video" }, [
+      el("video", { class: "video-frame", src: n.video, poster: n.poster, controls: true, playsinline: true, preload: "metadata", title: n.title })
+    ]);
+  }
+
   function relatedNotes(n) {
     return notes.filter(function (o) {
       return o !== n && (!n.seriesSlug || o.seriesSlug !== n.seriesSlug) &&
@@ -479,6 +504,7 @@
       el("h1", { class: "page-title", text: n.title }),
       el("p", { class: "page-byline", text: [n.author, n.date].filter(Boolean).join(", ") }),
       n.summary ? el("p", { class: "standfirst", text: n.summary }) : null,
+      n.video ? videoBlock(n) : null,
       n.pdf ? pdfBlock(n) : null,
       siteLink(n.site)
     ];
